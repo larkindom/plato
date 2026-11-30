@@ -1,0 +1,28 @@
+{
+  "name": "plato",
+  "owner": {
+    "name": "Larkin Domench"
+  },
+  "description": "Plato: product management skills for Claude Code, with an optional shared-store mode",
+  "plugins": [
+    {
+      "name": "plato",
+      "source": "./",
+      "description": "Product management skills: specs, triage, napkin math, decisions, research synthesis, updates, launches and outcome reviews",
+      "author": {
+        "name": "Larkin Domench"
+      },
+      "skills": [
+        "./skills/plato",
+        "./skills/spec",
+        "./skills/triage",
+        "./skills/napkin",
+        "./skills/decide",
+        "./skills/synthesize",
+        "./skills/update",
+        "./skills/launch",
+        "./skills/outcome"
+      ]
+    }
+  ]
+}
