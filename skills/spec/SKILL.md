@@ -24,7 +24,8 @@ Load the `plato` skill first if this session has not.
 6. **List open questions with a straw man.** Each one names an owner and your proposed answer.
 7. **Review it as the reader.** Could an engineer scope it from this alone? Could an executive
    repeat the story from the overview? Fix what fails.
-8. **Publish only on a yes.** Show the draft; write to Notion, Linear or Docs only when asked.
+8. **Publish only on a yes.** Show the draft; write to Notion, Linear or Docs only when asked. If
+   `~/.plato/context.md` says where specs and prototypes go, follow it.
 9. **Remember** each decision the spec settles, with kind `decision`, and assign each open
    question to its owner as a task.
 

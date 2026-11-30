@@ -18,6 +18,7 @@
         "./skills/triage",
         "./skills/napkin",
         "./skills/decide",
+        "./skills/lifecycle",
         "./skills/synthesize",
         "./skills/update",
         "./skills/launch",

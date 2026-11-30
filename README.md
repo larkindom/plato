@@ -40,6 +40,7 @@ Start from the examples in [`profile/`](profile/).
 | `triage` | is this ticket PM-buildable with Claude, or does it need an engineer? |
 | `napkin` | validate or kill an idea with five minutes of arithmetic |
 | `decide` | make a call and record it with its reasoning and reversibility |
+| `lifecycle` | find the largest improvements along a request's path across people and systems |
 | `synthesize` | ranked findings from interviews, tickets and feedback |
 | `update` | a stakeholder update for a given audience |
 | `launch` | the one-paragraph story and the announcement |

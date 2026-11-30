@@ -51,6 +51,7 @@ If `~/.plato/` is missing, use the defaults and say once that a profile would sh
 | `triage` | decide whether a ticket is PM-buildable with Claude or needs an engineer |
 | `napkin` | validate or kill an idea with five minutes of arithmetic |
 | `decide` | make a call and write it down with its reasoning and reversibility |
+| `lifecycle` | map a request's path across people and systems and rank the biggest losses |
 | `synthesize` | turn interviews, tickets or feedback into ranked findings |
 | `update` | write a stakeholder update for a given audience |
 | `launch` | write the one-paragraph story and the announcement |
