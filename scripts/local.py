@@ -118,6 +118,9 @@ def main():
     parser.add_argument("--max-output", type=int, default=2048, help="longest reply in tokens (default 2048)")
     parser.add_argument("--think", action="store_true", help="let the model reason first (slower)")
     parser.add_argument("--dry-run", action="store_true", help="print the prompt and its size, then stop")
+    if len(sys.argv) == 1:
+        parser.print_help()
+        return
     args = parser.parse_args()
     args.host = ollama_url(os.environ.get("OLLAMA_HOST") or "127.0.0.1")
 
@@ -130,6 +133,11 @@ def main():
         except (OSError, UnicodeDecodeError) as error:
             parser.error(f"cannot read {path} as text: {error}")
     request = "\n\n".join(part.strip() for part in request if part.strip())
+    if not request and sys.stdin.isatty():
+        try:
+            request = input(f"What should {args.skill} work on? ").strip()
+        except EOFError:
+            print()
     if not request:
         parser.error("say what you want, pipe text in, or attach a file with -f")
 
