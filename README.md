@@ -31,6 +31,54 @@ default.
 
 Start from the examples in [`profile/`](profile/).
 
+## Run it on a local model
+
+`scripts/local.py` runs one skill at a time on a model in [Ollama](https://ollama.com), without
+Claude Code. It needs Python 3.9 or later and nothing else.
+
+From a clone of this repository, on a Mac with Homebrew:
+
+```sh
+ollama pull qwen3.5:4b
+ln -s "$PWD/scripts/local.py" "$(brew --prefix)/bin/plato"
+```
+
+That makes `plato` a command in every folder. Keep the clone where it is; `git pull` updates the
+command. Without Homebrew, link it into any folder on your `PATH`. Then:
+
+```sh
+plato                 # list the skills and options
+plato decide          # asks what to work on
+plato launch "Dispatchers can now paste an address from an email. Shipped today."
+plato synthesize "Rank the problems" -f interviews.txt
+pbpaste | plato update "Exec update from these notes"
+```
+
+It sends only the rules, the principles, your profile and the skill you name: under 2,000 tokens
+before your own profile and text. `--dry-run` shows the exact prompt. In a terminal you can keep
+asking follow-ups; press Enter to quit.
+
+Use another model with `-m`, or set `PLATO_MODEL`. To use a GGUF file you already have:
+
+```sh
+echo "FROM $HOME/Models/Llama-3.2-3B-Instruct-abliterated.Q4_K_M.gguf" > /tmp/Modelfile
+ollama create llama3.2-abliterated -f /tmp/Modelfile
+plato decide "Build or buy our help center search?" -m llama3.2-abliterated
+```
+
+What to expect:
+
+- The model has no tools. It cannot open tickets, query data, use the store or load a second skill,
+  so paste or attach what it needs. `triage`, `lifecycle` and `outcome` lose the most.
+- The context is 8,192 tokens, with 2,048 kept for the reply. Text that does not fit is refused, not
+  silently dropped. `--ctx` raises the limit and uses more memory.
+- Small models invent facts, even when told not to. Check every name, number and link. In one small
+  test of an exec update, `huihui_ai/qwen3.5-abliterated:4b` added a pull request and a teammate that
+  did not exist; the default and a Llama 3.2 3B abliterated build stayed much closer to the notes.
+  The default is not immune: given a one-line note, it made up a 12% rise in adoption.
+- Use Claude for `napkin`. No model tested did the arithmetic reliably. The default doubted an impossible
+  saving but got the sums wrong; the abliterated Qwen called it "worth it" in all four runs.
+
 ## The skills
 
 | skill | for |
