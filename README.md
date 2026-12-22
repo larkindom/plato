@@ -37,7 +37,7 @@ Start from the examples in [`profile/`](profile/).
 Claude Code. It needs Python 3.9 or later and nothing else.
 
 ```sh
-ollama pull huihui_ai/qwen3.5-abliterated:4b
+ollama pull qwen3.5:4b
 python3 scripts/local.py launch "Dispatchers can now paste an address from an email. Shipped today."
 python3 scripts/local.py synthesize "Rank the problems" -f interviews.txt
 pbpaste | python3 scripts/local.py update "Exec update from these notes"
@@ -62,10 +62,10 @@ What to expect:
 - The context is 8,192 tokens, with 2,048 kept for the reply. Text that does not fit is refused, not
   silently dropped. `--ctx` raises the limit and uses more memory.
 - Small models invent facts, even when told not to. Check every name, number and link. In one small
-  test of an exec update, the default model added a pull request and a teammate that did not exist;
-  the standard `qwen3.5:4b` and a Llama 3.2 3B abliterated build stayed much closer to the notes.
-- Use Claude for `napkin`. No model tested did the arithmetic reliably, and the default called an
-  impossible saving "worth it" in all four runs, with and without `--think`.
+  test of an exec update, `huihui_ai/qwen3.5-abliterated:4b` added a pull request and a teammate that
+  did not exist; the default and a Llama 3.2 3B abliterated build stayed much closer to the notes.
+- Use Claude for `napkin`. No model tested did the arithmetic reliably. The default doubted an impossible
+  saving but got the sums wrong; the abliterated Qwen called it "worth it" in all four runs.
 
 ## The skills
 

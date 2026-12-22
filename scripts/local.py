@@ -14,7 +14,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_MODEL = "huihui_ai/qwen3.5-abliterated:4b"
+DEFAULT_MODEL = "qwen3.5:4b"
 CHARS_PER_TOKEN = 3  # deliberately low, so the estimate errs towards refusing
 VOICE_SKILLS = {"update", "launch"}
 
